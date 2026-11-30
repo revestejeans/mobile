@@ -1,0 +1,448 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#263D32">
+    <meta name="description" content="Conheça os produtos sustentáveis da REVESTE.">
+    <title>REVESTE | Nossos Produtos</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header class="site-header">
+        <nav class="navbar container">
+
+            <a class="brand" href="index.html">
+                <img src="imagens/marca-simbolo.png"
+                     class="brand-symbol"
+                     alt="Símbolo REVESTE">
+
+                <span class="brand-name">
+                    REVESTE
+                    <small>INDÚSTRIA TÊXTIL SUSTENTÁVEL</small>
+                </span>
+            </a>
+
+            <div class="product-nav">
+                <a href="index.html">Início</a>
+                <a href="produtos.html">Produtos</a>
+
+                <button type="button"
+                        class="cart-button"
+                        aria-label="Abrir carrinho"
+                        onclick="abrirCarrinho()">
+                    🛒 Carrinho
+                    <span id="cart-count">0</span>
+                </button>
+            </div>
+
+        </nav>
+    </header>
+
+
+    <main class="products-page">
+
+        <!-- APRESENTAÇÃO -->
+        <section class="products-intro container">
+
+            <span class="eyebrow">CONHEÇA NOSSA COLEÇÃO</span>
+
+            <h1>
+                Produtos que transformam
+                <br>tecidos em novas possibilidades.
+            </h1>
+
+            <p>
+                Na REVESTE, materiais têxteis reaproveitados
+                ganham uma nova vida por meio de produtos
+                funcionais, criativos e sustentáveis.
+            </p>
+
+        </section>
+
+
+        <!-- CATÁLOGO -->
+        <section class="products-list container">
+
+            <!-- ECOBAG -->
+            <article class="product-item">
+                <div class="product-photo">
+                    <img src="imagens/ecobag-jeans.jpg" alt="Bolsa Ecobag REVESTE" loading="lazy">
+                </div>
+                <div class="product-info">
+                    <div class="product-details">
+                        <h2>Bolsa Ecobag</h2>
+                    </div>
+                    <div class="product-actions">
+                        <div class="product-price">
+                            <strong id="preco-ecobag" data-produto="Bolsa Ecobag">R$ 150,00</strong>
+                        </div>
+                        <button type="button" class="add-cart" onclick="adicionarCarrinho('Bolsa Ecobag')">
+                            Adicionar ao carrinho
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- NECESSAIRE P E G -->
+            <article class="product-item product-item-necessaire">
+                <div class="product-photo">
+                    <img src="imagens/necessaire-jeans.jpg" alt="Nécessaire REVESTE" loading="lazy">
+                </div>
+                <div class="product-info">
+                    <div class="product-details">
+                        <h2>Nécessaire</h2>
+                        <div class="necessaire-selector">
+                            <label for="modelo-necessaire">Escolha o tamanho:</label>
+                            <select id="modelo-necessaire" class="product-size">
+                                <option value="P">Tamanho P</option>
+                                <option value="G">Tamanho G</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="product-actions">
+                        <div class="product-price">
+                            <strong id="preco-necessaire">R$ 79,00</strong>
+                        </div>
+                        <button type="button" class="add-cart" onclick="adicionarNecessaireSelecionada()">
+                            Adicionar ao carrinho
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- PORTA-CARTÃO -->
+            <article class="product-item">
+                <div class="product-photo">
+                    <img src="imagens/tecido-reaproveitado.jpg" alt="Porta-cartão REVESTE" loading="lazy">
+                </div>
+                <div class="product-info">
+                    <div class="product-details">
+                        <h2>Porta-cartão</h2>
+                    </div>
+                    <div class="product-actions">
+                        <div class="product-price">
+                            <strong id="preco-porta-cartao" data-produto="Porta-cartão">R$ 76,00</strong>
+                        </div>
+                        <button type="button" class="add-cart" onclick="adicionarCarrinho('Porta-cartão')">
+                            Adicionar ao carrinho
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+        </section>
+
+    </main>
+
+
+    <!-- FUNDO DO CARRINHO -->
+    <div id="cart-overlay"
+         onclick="fecharCarrinho()"></div>
+
+
+    <!-- CARRINHO LATERAL -->
+    <aside id="cart-panel">
+
+        <div class="cart-header">
+            <h2>Meu carrinho</h2>
+
+            <button type="button"
+                    onclick="fecharCarrinho()"
+                    class="close-cart"
+                    aria-label="Fechar carrinho">
+                ✕
+            </button>
+        </div>
+
+        <div id="cart-items">
+            <p class="empty-cart">Seu carrinho está vazio.</p>
+        </div>
+
+        <div class="cart-footer">
+
+            <p id="cart-total">Subtotal: R$ 0,00</p>
+
+            <button type="button"
+                    class="checkout-button"
+                    onclick="abrirCheckout()">
+                Finalizar compra
+            </button>
+
+        </div>
+
+    </aside>
+
+
+ 
+<!-- CHECKOUT REVESTE -->
+
+<div class="checkout-overlay" id="checkout-overlay">
+
+    <div class="checkout-modal">
+
+        <button
+            type="button"
+            class="close-checkout"
+            aria-label="Fechar"
+            onclick="fecharCheckout()"
+        >
+            ×
+        </button>
+
+        <h2>Finalizar pedido</h2>
+
+        <form id="checkout-form" class="checkout-form">
+
+            <h3>Dados do cliente</h3>
+
+            <div class="form-group">
+                <label for="cliente-nome">Nome completo</label>
+                <input
+                    type="text" autocomplete="name"
+                    id="cliente-nome"
+                    name="nome"
+                    placeholder="Seu nome completo"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="cliente-telefone">Telefone</label>
+                <input
+                    type="tel" inputmode="tel" autocomplete="tel"
+                    id="cliente-telefone"
+                    name="telefone"
+                    placeholder="(00) 00000-0000"
+                    required
+                >
+            </div>
+
+            <h3>Endereço de entrega</h3>
+
+            <div class="form-group">
+                <label for="cliente-cep">CEP</label>
+                <input
+                    type="text" inputmode="numeric" autocomplete="postal-code"
+                    id="cliente-cep"
+                    name="cep"
+                    placeholder="00000-000"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="cliente-rua">Rua</label>
+                <input
+                    type="text"
+                    id="cliente-rua"
+                    name="rua"
+                    placeholder="Nome da rua"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="cliente-numero">Número</label>
+                <input
+                    type="text"
+                    id="cliente-numero"
+                    name="numero"
+                    placeholder="Número da residência"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="cliente-complemento">Complemento</label>
+                <input
+                    type="text"
+                    id="cliente-complemento"
+                    name="complemento"
+                    placeholder="Apartamento, casa..."
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="cliente-bairro">Bairro</label>
+                <input
+                    type="text"
+                    id="cliente-bairro"
+                    name="bairro"
+                    placeholder="Seu bairro"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="cliente-cidade">Cidade</label>
+                <input
+                    type="text"
+                    id="cliente-cidade"
+                    name="cidade"
+                    placeholder="Sua cidade"
+                    required
+                >
+            </div>
+
+            <!-- ESTADO: ESSENCIAL PARA CALCULAR O FRETE -->
+
+            <div class="form-group">
+                <label for="cliente-estado">Estado</label>
+
+                <select
+                    id="cliente-estado"
+                    name="estado"
+                    required
+                >
+                    <option value="">Selecione seu estado</option>
+                    <option value="AC">Acre</option>
+                    <option value="AL">Alagoas</option>
+                    <option value="AP">Amapá</option>
+                    <option value="AM">Amazonas</option>
+                    <option value="BA">Bahia</option>
+                    <option value="CE">Ceará</option>
+                    <option value="DF">Distrito Federal</option>
+                    <option value="ES">Espírito Santo</option>
+                    <option value="GO">Goiás</option>
+                    <option value="MA">Maranhão</option>
+                    <option value="MT">Mato Grosso</option>
+                    <option value="MS">Mato Grosso do Sul</option>
+                    <option value="MG">Minas Gerais</option>
+                    <option value="PA">Pará</option>
+                    <option value="PB">Paraíba</option>
+                    <option value="PR">Paraná</option>
+                    <option value="PE">Pernambuco</option>
+                    <option value="PI">Piauí</option>
+                    <option value="RJ">Rio de Janeiro</option>
+                    <option value="RN">Rio Grande do Norte</option>
+                    <option value="RS">Rio Grande do Sul</option>
+                    <option value="RO">Rondônia</option>
+                    <option value="RR">Roraima</option>
+                    <option value="SC">Santa Catarina</option>
+                    <option value="SP">São Paulo</option>
+                    <option value="SE">Sergipe</option>
+                    <option value="TO">Tocantins</option>
+                </select>
+            </div>
+
+            <h3>Forma de pagamento</h3>
+
+            <div class="form-group">
+                <label for="cliente-pagamento">
+                    Selecione uma opção
+                </label>
+
+                <select
+                    id="cliente-pagamento"
+                    name="pagamento"
+                    required
+                >
+                    <option value="">Escolha como deseja pagar</option>
+                    <option value="Pix">Pix</option>
+                    <option value="Cartão de crédito">Cartão de crédito</option>
+                    <option value="Cartão de débito">Cartão de débito</option>
+                    <option value="Dinheiro">Dinheiro</option>
+                </select>
+            </div>
+
+            <!-- RESUMO DO PEDIDO -->
+
+            <div class="checkout-summary">
+
+                <h3>Resumo do pedido</h3>
+
+                <div id="checkout-summary-items"></div>
+
+                <div class="checkout-item">
+                    <span>Subtotal dos produtos:</span>
+                    <strong id="checkout-subtotal">R$ 0,00</strong>
+                </div>
+
+                <div class="checkout-item">
+                    <span>Frete:</span>
+                    <strong id="checkout-frete">
+                        Selecione o estado
+                    </strong>
+                </div>
+
+                <div class="checkout-item checkout-total">
+                    <span>Total da compra:</span>
+                    <strong id="checkout-total">
+                        Selecione o estado
+                    </strong>
+                </div>
+
+            </div>
+
+            <button
+                type="submit"
+                class="button button-dark checkout-submit"
+            >
+                Confirmar pedido
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- MENSAGEM DE SUCESSO -->
+
+<div class="success-overlay" id="success-overlay">
+
+    <div class="success-modal">
+
+        <h2>Muito obrigado pela compra!</h2>
+
+        <p>
+            Seu pedido foi registrado com sucesso.
+        </p>
+
+        <button
+            type="button"
+            class="button button-dark"
+            onclick="voltarParaLoja()"
+        >
+            Voltar para a loja
+        </button>
+
+    </div>
+
+</div>
+
+
+    <!-- RODAPÉ -->
+    <footer class="footer">
+
+        <div class="container">
+
+            <p>
+                REVESTE — Transformando tecidos,
+                construindo um futuro sustentável.
+            </p>
+
+            <a href="index.html">
+                Voltar para a página inicial ↑
+            </a>
+
+        </div>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
